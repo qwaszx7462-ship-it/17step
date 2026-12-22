@@ -20,12 +20,13 @@ jobs:
 
       - name: Build APK
         run: |
-          unzip -o 17steps-v14.zip -d /tmp/project
+          unzip -o 17steps-v15.zip -d /tmp/project
           cd "$(dirname "$(find /tmp/project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")"
+          bash tests/run.sh
           gradle assembleDebug --console=plain
 
       - uses: actions/upload-artifact@v4
         with:
-          name: 17steps-v14-APK
+          name: 17steps-v15-APK
           path: /tmp/project/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error

@@ -16,13 +16,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
 
       - name: Build APK
         run: |
           unzip -o 17steps-v13.zip -d /tmp/project
           cd "$(dirname "$(find /tmp/project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")"
-          gradle assembleDebug --stacktrace
+          gradle assembleDebug --console=plain
 
       - uses: actions/upload-artifact@v4
         with:

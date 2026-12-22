@@ -14,8 +14,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
@@ -24,9 +22,10 @@ jobs:
         run: |
           unzip -o 17steps-v13.zip -d /tmp/project
           cd "$(dirname "$(find /tmp/project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")"
-          gradle assembleDebug
+          gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: 17steps-APK
           path: /tmp/project/**/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
